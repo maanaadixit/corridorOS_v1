@@ -1,0 +1,80 @@
+/* =========================================================
+   Corridor OS — theme tokens
+   Change colors here; every component reads these variables.
+   ========================================================= */
+:root {
+  /* Brand: deep spruce blue-green, with lighter accent shades of the same hue */
+  --c-900: #10313a;
+  --c-800: #164552;
+  --c-700: #1e5a68;   /* primary */
+  --c-600: #2a7180;
+  --c-500: #4a8f9a;
+  --c-300: #9cc9cb;
+  --c-200: #cbe4e3;   /* accent shade */
+  --c-100: #e6f2f1;
+  --c-50:  #f2f8f7;
+
+  --bg: #f5f8f7;
+  --surface: #ffffff;
+  --surface-2: #f9fbfb;
+  --ink: #15262c;
+  --ink-2: #43555b;
+  --muted: #74868b;
+  --line: #dce6e5;
+  --line-2: #eaf0ef;
+
+  --primary: var(--c-700);
+  --primary-hover: var(--c-800);
+  --on-primary: #ffffff;
+  --accent: var(--c-200);
+  --accent-ink: var(--c-800);
+
+  --ok: #2f7a57;     --ok-bg: #e3f1ea;
+  --warn: #946512;   --warn-bg: #f8eedb;
+  --bad: #a2413a;    --bad-bg: #f7e4e1;
+  --info: var(--c-700); --info-bg: var(--c-100);
+
+  --sidebar-bg: var(--c-900);
+  --sidebar-ink: #c6dadb;
+  --sidebar-active: rgba(203, 228, 227, .14);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(16, 49, 58, .05), 0 8px 24px -14px rgba(16, 49, 58, .18);
+  --shadow-lg: 0 30px 60px -20px rgba(16, 49, 58, .35);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Accessibility settings (pg 19) adjust these */
+  --text-scale: 1;
+  --btn-scale: 1;
+}
+
+[data-theme="dark"] {
+  --c-700: #5fa6b0;
+  --c-800: #7fbcc4;
+  --c-200: #24505a;
+  --c-100: #173740;
+  --c-50: #132c33;
+  --bg: #0d1c21;
+  --surface: #132830;
+  --surface-2: #17303a;
+  --ink: #e4eeee;
+  --ink-2: #b9cbcd;
+  --muted: #86a0a4;
+  --line: #24424b;
+  --line-2: #1d3841;
+  --primary: #4f98a3;
+  --primary-hover: #63aab4;
+  --on-primary: #08181c;
+  --accent: #24505a;
+  --accent-ink: #cfe7e6;
+  --ok: #7fcaa2; --ok-bg: #173a2b;
+  --warn: #e3b866; --warn-bg: #3a2e14;
+  --bad: #ec9a92; --bad-bg: #3d1f1c;
+  --info: #9cc9cb; --info-bg: #173740;
+  --sidebar-bg: #0a171b;
+  --sidebar-ink: #a9c3c5;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -14px rgba(0,0,0,.6);
+}
