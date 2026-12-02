@@ -79,8 +79,18 @@ window.CO = window.CO || {};
       if (!r || r.stage >= 7) return;
       r.stage += 1;
       S.log(r, text || state.stages[r.stage], who);
-      if (r.stage === 4 && r.external == null) {
-        // approved: nothing extra
+      if (r.stage === 4 && !state.shipments.some(function (s) { return s.requestId === id; })) {
+        // approved by the regulator / ethics committee: queue a shipment for the company
+        state.shipments.unshift({ id: uid("S-"), requestId: id, batch: "VB-" + (2620 + state.shipments.length), due: CO.D(2), status: "due" });
+      }
+      if (r.stage === 7 && !r.treatment) {
+        // first dose recorded: start the treatment record from the program's follow-up schedule
+        var prg = S.program(r.programId);
+        r.treatment = { approved: CO.D(0), until: CO.D(180), dosage: prg.dose, reqs: "Per program protocol",
+          supply: "Course reserved · 1 dose administered", flagged: [],
+          followUps: prg.followUp.map(function (f, i) { return { label: f, date: CO.D(14 * (i + 1)), done: false }; }),
+          data: ["Baseline recorded at first dose"] };
+        r.todo = [];
       }
       if (r.stage === 5) {
         var sh = state.shipments.find(function (s) { return s.requestId === id; });
